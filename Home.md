@@ -120,6 +120,7 @@ Instead of using images containing real-world scenes, we generated a few images 
 
 ### Comparison test 1
 **Input image:**
+
 ![](https://sourceforge.net/p/ezsift/wiki/images/attachment/mytest1.png)
 
 **Keypoint detection results:**
@@ -144,7 +145,7 @@ The keypoint matching algorithm is not the focus of this SIFT library. So, the b
 
 ![](https://sourceforge.net/p/ezsift/wiki/images/attachment/img-matching-lowe.png)
 
-![](img src=https://sourceforge.net/p/ezsift/wiki/images/attachment/img-matching-opencv.png)
+![](https://sourceforge.net/p/ezsift/wiki/images/attachment/img-matching-opencv.png)
 
 ![](https://sourceforge.net/p/ezsift/wiki/images/attachment/img-matching-vlfeat.png)
 
