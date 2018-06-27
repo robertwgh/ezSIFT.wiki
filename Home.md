@@ -72,7 +72,8 @@ They show how to use the ezSIFT library. Basically, you just include ezSIFT.h, t
 
 **Input (left), result image (right)**
 (The input image courtesy of [Affine Covariant Features Project at Oxford Univ.](http://www.robots.ox.ac.uk/~vgg/research/affine/))
-[[img src=https://sourceforge.net/p/ezsift/wiki/images/attachment/graf1-results.png width=600 height=240 align="middle" alt=graf1-keypoints]]
+
+![](https://sourceforge.net/p/ezsift/wiki/images/attachment/graf1-results.png)
 
 
 ### Example 2: Feature matching
