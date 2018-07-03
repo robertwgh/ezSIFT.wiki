@@ -25,14 +25,14 @@ For those who are interested in GPU implementations of the SIFT algorithm on mob
 
 ## Function interface
 ```C++
-    int sift_cpu(const ImageObj<uchar> &image, list<SiftKeypoint> & kpt_list, 
+    int ezsift::sift_cpu(const ezsift::Image<uchar> &image, list<ezsift::SiftKeypoint> & kpt_list, 
                 bool bExtractDescriptors);
 ```
-**image**: input image which is defined as an object of ImageObj class. ImageObj is defined as follows:
+**image**: input image which is defined as an object of Image class. Image is defined as follows:
 
 ```C++
     template <typename T> 
-    class ImageObj
+    class ezsift::Image
     {
     public:
         int w; //image width;
@@ -41,7 +41,7 @@ For those who are interested in GPU implementations of the SIFT algorithm on mob
     }
 ```
 
-The `ImageObj` class provides basic image reading/writing functions for pgm and ppm images. If you want to work with more general image formats (such as jpeg, png and so on), you can easily find an image compression library and help you read images. If the original image is a color image, you need some preprocessing to convert the image to grayscale format.
+The `Image` class provides basic image reading/writing functions for pgm and ppm images. If you want to work with more general image formats (such as jpeg, png and so on), you can easily find an image compression library and help you read images. If the original image is a color image, you need some preprocessing to convert the image to grayscale format.
 **kpt_list**: a list of detected keypoints. It contains the position, scale, orientation and feature descriptor of each keypoint. 
 **bExtractDescriptors**: indicates if you want to extract the feature descriptor. If `bExtractDescriptors==true`, the generated `kpt_list` will contain feature descriptors. If bExtractDescriptors=false, no feature descriptor is generated, and the `kpt_list` only contains keypoint information (position, scale, orientation).
 
@@ -52,12 +52,14 @@ Two application examples are included in the source code package:
  - feature_detection.cpp
  - image_match.cpp
 
-They show how to use the ezSIFT library. Basically, you just include ezSIFT.h, then you can call `sift_cpu()` function to detect and extract feature points.
+They show how to use the ezSIFT library. Basically, you just include ezSIFT.h, then you can call `ezsift::sift_cpu()` function to detect and extract feature points.
 
 ### Example 1: keypoint/feature detection
 
 ```C++
-    ImageObj<uchar> image;	
+    using namespace ezsift;
+
+    Image<uchar> image;	
     image.read_pgm("input.pgm");
 
     bool bExtractDescriptor = true;
@@ -80,7 +82,9 @@ They show how to use the ezSIFT library. Basically, you just include ezSIFT.h, t
 This example is a simple demonstration of feature matching, based on brute-force matching. If you want more accurate matching results, you should consider other matching algorithms.
     
 ```C++
-    ImageObj<uchar> image1, image2;
+    using namespace ezsift;
+
+    Image<uchar> image1, image2;
     image1.read_pgm("file1.pgm");
     image2.read_pgm("file2.pgm");
 
