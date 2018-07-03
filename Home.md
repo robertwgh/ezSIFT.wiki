@@ -25,20 +25,24 @@ For those who are interested in GPU implementations of the SIFT algorithm on mob
 
 ## Function interface
 ```C++
-    int ezsift::sift_cpu(const ezsift::Image<uchar> &image, list<ezsift::SiftKeypoint> & kpt_list, 
+namespace ezsift {
+    int sift_cpu(const ezsift::Image<uchar> &image, list<ezsift::SiftKeypoint> & kpt_list, 
                 bool bExtractDescriptors);
+}
 ```
 **image**: input image which is defined as an object of Image class. Image is defined as follows:
 
 ```C++
+namespace ezsift {
     template <typename T> 
-    class ezsift::Image
+    class Image
     {
     public:
         int w; //image width;
         int h; //image height.
         T * data; //stores the raw pixal value; sift_cpu() requires "data" to store an vector of grayscale uchar values.
     }
+}
 ```
 
 The `Image` class provides basic image reading/writing functions for pgm and ppm images. If you want to work with more general image formats (such as jpeg, png and so on), you can easily find an image compression library and help you read images. If the original image is a color image, you need some preprocessing to convert the image to grayscale format.
